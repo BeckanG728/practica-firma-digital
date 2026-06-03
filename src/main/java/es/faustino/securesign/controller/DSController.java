@@ -1,10 +1,9 @@
 package es.faustino.securesign.controller;
 
-import es.faustino.securesign.model.KeyInfoResponse;
-import es.faustino.securesign.model.SignRequest;
-import es.faustino.securesign.model.SignResponse;
-import es.faustino.securesign.model.VerifyRequest;
-import es.faustino.securesign.service.SignatureService;
+import es.faustino.securesign.dto.KeyInfoResponse;
+import es.faustino.securesign.dto.SignRequest;
+import es.faustino.securesign.dto.SignResponse;
+import es.faustino.securesign.dto.VerifyRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,12 +12,12 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api")
 @CrossOrigin("http://localhost:5500")
-public class SignatureController {
+public class DSController {
 
-    private final SignatureService signatureService;
+    private final es.faustino.securesign.service.DSController DSController;
 
-    public SignatureController(SignatureService signatureService) {
-        this.signatureService = signatureService;
+    public DSController(es.faustino.securesign.service.DSController DSController) {
+        this.DSController = DSController;
     }
 
     /**
@@ -27,7 +26,7 @@ public class SignatureController {
      */
     @PostMapping("/keys/generate")
     public ResponseEntity<Map<String, String>> generateKeys(@RequestParam String algorithm) throws Exception {
-        String keyId = signatureService.generateKeyPair(algorithm);
+        String keyId = DSController.generateKeyPair(algorithm);
         return ResponseEntity.ok(Map.of(
                 "keyId", keyId,
                 "algorithm", algorithm
@@ -40,7 +39,7 @@ public class SignatureController {
      */
     @GetMapping("/keys/{keyId}")
     public ResponseEntity<KeyInfoResponse> getKeyInfo(@PathVariable String keyId) {
-        return ResponseEntity.ok(signatureService.getKeyInfo(keyId));
+        return ResponseEntity.ok(DSController.getKeyInfo(keyId));
     }
 
     /**

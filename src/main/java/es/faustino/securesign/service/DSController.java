@@ -1,7 +1,7 @@
 package es.faustino.securesign.service;
 
+import es.faustino.securesign.dto.KeyInfoResponse;
 import es.faustino.securesign.exception.KeyNotFoundException;
-import es.faustino.securesign.model.KeyInfoResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -15,9 +15,9 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Service
-public class SignatureService {
+public class DSController {
 
-    private static final Logger log = LoggerFactory.getLogger(SignatureService.class);
+    private static final Logger log = LoggerFactory.getLogger(DSController.class);
 
     private static final String ECDSA = "ECDSA";
     private static final String ED25519 = "Ed25519";
